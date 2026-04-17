@@ -1,254 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Color App Pro</title>
 
-    <!-- ICON -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            background: linear-gradient(120deg, #1f1c2c, #928dab);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: background 0.6s ease;
-        }
-
-        .dark {
-            background: linear-gradient(120deg, #000000, #434343);
-        }
-
-        /* HEADER */
-        header {
-            width: 100%;
-            text-align: center;
-            padding: 20px;
-            color: white;
-            background: rgba(0,0,0,0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        header h1 {
-            font-size: 24px;
-        }
-
-        header p {
-            font-size: 13px;
-            opacity: 0.8;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-            margin-top: 40px;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-            text-align: center;
-        }
-
-        .dark .card {
-            background: rgba(30, 30, 30, 0.95);
-            color: white;
-        }
-
-        p {
-            margin-top: 10px;
-            font-size: 14px;
-        }
-
-        .desc {
-            font-size: 13px;
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        input[type="color"] {
-            width: 100%;
-            height: 45px;
-            border: none;
-            border-radius: 10px;
-            margin-top: 5px;
-            cursor: pointer;
-        }
-
-        #kode {
-            margin: 15px 0;
-            padding: 10px;
-            background: #f1f1f1;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        .dark #kode {
-            background: #333;
-            color: white;
-        }
-
-        button {
-            width: 100%;
-            margin-top: 10px;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        button i {
-            margin-right: 8px;
-        }
-
-        button:hover {
-            transform: scale(1.05);
-        }
-
-        .btn-primary { background: #4a6cf7; color: white; }
-        .btn-secondary { background: #222; color: white; }
-        .btn-toggle { background: #ff9800; color: white; }
-
-        .favorites {
-            margin-top: 20px;
-        }
-
-        .color-box {
-            width: 45px;
-            height: 45px;
-            display: inline-block;
-            margin: 5px;
-            border-radius: 10px;
-            cursor: pointer;
-            border: 2px solid #eee;
-        }
-
-        /* INFO */
-        .info {
-            margin-top: 15px;
-            font-size: 13px;
-            color: white;
-            opacity: 0.8;
-            text-align: center;
-        }
-
-        /* FOOTER */
-        footer {
-            margin-top: auto;
-            padding: 15px;
-            font-size: 12px;
-            color: white;
-            opacity: 0.7;
-        }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header>
     <h1>🎨 Color Generator Pro</h1>
     <p>Buat kombinasi warna gradient dengan mudah 🎨</p>
 </header>
 
-<div class="container">
-    <div class="card">
+<main class="container">
+    <section class="card">
+        <h2><i class="fa-solid fa-palette"></i> Pilih Warna </h2>
+        <p class="sub-title">Gabungkan 2 warna untuk membuat gradient keren</p>
 
-        <h1><i class="fa-solid fa-palette"></i> Pilih Warna </h1>
-        <p>Gabungkan dua warna untuk membuat gradient keren</p>
+        <div class="input-group">
+            <label for="color1">Pilih Warna 1</label>
+            <input type="color" id="color1" value="#000000">
+        </div>
 
-        <p>Pilih Warna 1</p>
-        <input type="color" id="color1">
+        <div class="input-group">
+            <label for="color2">Pilih Warna 2</label>
+            <input type="color" id="color2" value="#ffffff">
+        </div>
 
-        <p>Pilih Warna 2</p>
-        <input type="color" id="color2">
+        <h3 id="gradientText">#000000 → #ffffff</h3>
 
-        <h3 id="kode">#000000 → #ffffff</h3>
+        <div class="button-grid">
+            <button id="btnGradient" class="btn-primary">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Terapkan Gradient
+            </button>
 
-        <button class="btn-primary" onclick="setGradient()">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Terapkan Gradient
-        </button>
+            <button id="btnCopy" class="btn-secondary">
+                <i class="fa-solid fa-copy"></i> Copy Kode
+            </button>
 
-        <button class="btn-secondary" onclick="copyKode()">
-            <i class="fa-solid fa-copy"></i> Copy Kode
-        </button>
+            <button id="btnSave" class="btn-secondary">
+                <i class="fa-solid fa-heart"></i> Simpan Favorit
+            </button>
 
-        <button class="btn-secondary" onclick="simpanWarna()">
-            <i class="fa-solid fa-heart"></i> Simpan Favorit
-        </button>
-
-        <button class="btn-toggle" onclick="toggleDarkMode()">
-            <i class="fa-solid fa-moon"></i> Dark Mode
-        </button>
+            <button id="btnDark" class="btn-toggle">
+                <i class="fa-solid fa-moon"></i> Dark Mode
+            </button>
+        </div>
 
         <div class="favorites" id="favorites"></div>
-    </div>
+    </section>
 
-    <!-- INFO -->
-    <div class="info">
+    <aside class="info">
         💡 Tips: Klik warna favorit untuk menggunakannya kembali
-    </div>
-</div>
+    </aside>
+</main>
 
-<!-- FOOTER -->
 <footer>
     © 2026 Color Generator | Dibuat oleh Isnaini
 </footer>
 
-<script>
-    let c1 = document.getElementById("color1");
-    let c2 = document.getElementById("color2");
-    let kode = document.getElementById("kode");
-    let fav = document.getElementById("favorites");
-
-    function setGradient() {
-        let warna1 = c1.value;
-        let warna2 = c2.value;
-
-        let gradient = `linear-gradient(45deg, ${warna1}, ${warna2})`;
-
-        document.body.style.background = gradient;
-        kode.innerHTML = warna1 + " → " + warna2;
-    }
-
-    function copyKode() {
-        navigator.clipboard.writeText(kode.innerHTML);
-        alert("Gradient disalin!");
-    }
-
-    function simpanWarna() {
-        let warna1 = c1.value;
-        let warna2 = c2.value;
-
-        let div = document.createElement("div");
-        div.className = "color-box";
-        div.style.background = `linear-gradient(45deg, ${warna1}, ${warna2})`;
-
-        div.onclick = function() {
-            document.body.style.background = div.style.background;
-        };
-
-        fav.appendChild(div);
-    }
-
-    function toggleDarkMode() {
-        document.body.classList.toggle("dark");
-    }
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
